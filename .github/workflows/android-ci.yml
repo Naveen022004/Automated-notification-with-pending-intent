@@ -30,7 +30,10 @@ jobs:
           gradle-version: "8.11.1"
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          # v4 no longer requests Google's removed legacy "tools" SDK package.
+          packages: "platform-tools"
 
       - name: Install Android SDK packages
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
